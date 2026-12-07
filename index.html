@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://t1.daumcdn.net https://*.daumcdn.net; style-src 'self'; img-src 'self' data: https://*.daumcdn.net; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://*.daum.net https://*.kakao.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>로그인 | CG MBASE 발주시스템</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20261207">
+<script src="vendor/supabase-2.118.0.js?v=20261207" defer></script>
+<script src="assets/js/config.js?v=20261207" defer></script>
+<script src="assets/js/core.js?v=20261207" defer></script>
+<script src="assets/js/pages/login.js?v=20261207" defer></script>
+</head>
+<body class="guarding">
+<div class="auth">
+<aside class="auth-side" id="side"></aside>
+<main class="auth-main"><div class="auth-card">
+<h1>로그인</h1>
+<p class="small sub mt-sm">가입 신청 때 입력한 이메일로 로그인합니다.</p>
+<p class="msg mt" id="notice" hidden></p>
+<form id="login-form" class="stack mt-lg" novalidate>
+  <div><label class="label" for="email">이메일</label><input class="input" id="email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+  <div><label class="label" for="password">비밀번호</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required></div>
+  <p class="msg" id="login-msg" hidden></p>
+  <button type="submit" class="btn btn-primary btn-lg btn-block">로그인</button>
+</form>
+<div class="between mt-lg small divider-top">
+  <a href="find-account.html" class="sub">ID·비밀번호 찾기</a>
+  <a href="signup.html" class="strong blue-text">거래처 가입 신청</a>
+</div>
+</div></main>
+</div>
+</body>
+</html>

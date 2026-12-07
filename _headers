@@ -1,0 +1,16 @@
+# 보안 헤더 (Cloudflare Pages / Netlify 에서 자동 적용)
+# GitHub Pages 는 이 파일을 쓰지 않지만, 각 HTML 의 meta 태그로 같은 보안 정책이 적용됩니다.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://t1.daumcdn.net https://*.daumcdn.net; style-src 'self'; img-src 'self' data: https://*.daumcdn.net; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://*.daum.net https://*.kakao.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Robots-Tag: noindex, nofollow
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable

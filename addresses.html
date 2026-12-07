@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://t1.daumcdn.net https://*.daumcdn.net; style-src 'self'; img-src 'self' data: https://*.daumcdn.net; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://*.daum.net https://*.kakao.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>배송지 관리 | CG MBASE 발주시스템</title>
+<link rel="stylesheet" href="assets/css/site.css?v=20261207">
+<script src="vendor/supabase-2.118.0.js?v=20261207" defer></script>
+<script src="assets/js/config.js?v=20261207" defer></script>
+<script src="assets/js/core.js?v=20261207" defer></script>
+<script src="assets/js/pages/addresses.js?v=20261207" defer></script>
+</head>
+<body class="guarding">
+<div class="shell">
+<header class="topbar" id="top"><div class="topbar-in"></div></header>
+<main class="container" id="app">
+<div class="page-head"><div><h1>배송지 관리</h1><p>자주 쓰는 배송지를 저장해 두면 발주서에서 바로 고를 수 있습니다.</p></div><a href="mypage.html" class="btn btn-secondary">마이페이지</a></div>
+<div class="grid split">
+  <ul class="stack-sm plain-list" id="list"><li class="loading">불러오는 중…</li></ul>
+  <section class="panel pad">
+    <h2 id="form-title">새 배송지</h2>
+    <form id="addr-form" class="stack-sm mt" novalidate>
+      <input type="hidden" name="id">
+      <input class="input" name="label" placeholder="배송지 이름 (예: 2공장)" maxlength="30" aria-label="배송지 이름" required>
+      <div class="grid cols-2">
+        <input class="input" name="recipient" placeholder="받는 사람" maxlength="50" aria-label="받는 사람" required>
+        <input class="input" name="phone" placeholder="연락처" maxlength="15" inputmode="tel" aria-label="연락처" required>
+      </div>
+      <div id="addr"></div>
+      <label class="check"><input type="checkbox" name="is_default"><span>기본 배송지로 사용</span></label>
+      <p class="msg" id="addr-msg" hidden></p>
+      <div class="row"><button type="submit" class="btn btn-primary">저장</button><button type="button" class="btn btn-secondary" id="cancel-edit" hidden>새로 입력</button></div>
+    </form>
+  </section>
+</div>
+</main>
+<footer class="footer" id="footer"></footer>
+</div>
+</body>
+</html>
