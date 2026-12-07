@@ -50,10 +50,22 @@
           },
         });
         if (r.error) {
-          var m = r.error.message || '';
-          return PO.showMsg(msg, 'error', /registered|exists/i.test(m) ? '이미 가입된 이메일입니다.'
+          var m = r.error.message || '', code = r.error.code || '';
+          console.error('signup', r.error.status, code, m);
+          var MAP = {
+            user_already_exists: '이미 가입된 이메일입니다.', email_exists: '이미 가입된 이메일입니다.',
+            email_address_invalid: '사용할 수 없는 이메일 주소입니다. 실제로 메일을 받을 수 있는 주소를 입력해 주세요.',
+            email_address_not_authorized: '현재 가입 메일을 보낼 수 없는 상태입니다. 담당자에게 문의해 주세요. (메일 발송 서버 설정 필요)',
+            signup_disabled: '현재 가입 신청을 받지 않고 있습니다. 담당자에게 문의해 주세요.',
+            email_provider_disabled: '현재 가입 신청을 받지 않고 있습니다. 담당자에게 문의해 주세요.',
+            weak_password: '비밀번호가 보안 기준에 맞지 않습니다. 영문·숫자·특수문자를 섞어 10자 이상 입력해 주세요.',
+            over_email_send_rate_limit: '요청이 많아 잠시 후 다시 시도해 주세요.', over_request_rate_limit: '요청이 많아 잠시 후 다시 시도해 주세요.',
+          };
+          var text = MAP[code] || (/registered|exists/i.test(m) ? MAP.user_already_exists
             : /database error/i.test(m) ? '이미 가입 신청된 사업자등록번호이거나 입력값에 문제가 있습니다. 담당자에게 문의해 주세요.'
-            : /rate|seconds/i.test(m) ? '요청이 많아 잠시 후 다시 시도해 주세요.' : '가입 신청을 처리하지 못했습니다. 입력값을 확인해 주세요.');
+            : /confirmation email|sending/i.test(m) ? '인증 메일을 보내지 못했습니다. 담당자에게 문의해 주세요.'
+            : /rate|seconds/i.test(m) ? MAP.over_request_rate_limit : '가입 신청을 처리하지 못했습니다. 입력값을 확인해 주세요.');
+          return PO.showMsg(msg, 'error', text + (code ? ' [' + code + ']' : ''));
         }
         await sb.auth.signOut();   // 승인 전에는 로그인 상태를 유지하지 않음
         $('#done').showModal();
