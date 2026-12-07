@@ -18,9 +18,11 @@
   }
 
   var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+    // 거래처·관리자 사이트가 같은 주소(예: 아이디.github.io)에 있어도 로그인이 섞이지 않도록 저장 이름을 나눔
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'po-partner-auth' },
   });
   var IDLE_MINUTES = C.IDLE_MINUTES || 30;
+  var ACTIVE_KEY = 'po-partner-last-active';
 
   /* ------------------------------------------------------------------
      HTML 출력 (모든 값은 자동 이스케이프, raw() 로 감싼 값만 그대로 출력)
@@ -274,6 +276,8 @@
     var user = res.data && res.data.user;
     if (!user) return null;
     var p = await sb.from('profiles').select('id, role, name, email, permissions, partner_id, is_active').eq('id', user.id).single();
+    // 로그인은 됐는데 회원정보를 못 읽으면(DB 권한 문제 등) 로그인 화면과 무한 반복하지 않도록 멈추고 알림
+    if (p.error) { console.error('profiles', p.error); throw new Error('회원정보를 불러오지 못했습니다 (' + (p.error.code || '') + ')'); }
     return p.data || null;
   }
   function goLogin(reason) {
@@ -284,7 +288,7 @@
   }
   async function forceLogout(reason) {
     try { await sb.auth.signOut(); } catch (e) { /* 무시 */ }
-    try { localStorage.removeItem('po_last_active'); } catch (e) { /* 무시 */ }
+    try { localStorage.removeItem(ACTIVE_KEY); } catch (e) { /* 무시 */ }
     location.replace('index.html' + (reason ? '?error=' + reason : ''));
     return HALT;
   }
@@ -307,7 +311,7 @@
   function startIdleWatch() {
     if (idleStarted) return;
     idleStarted = true;
-    var KEY = 'po_last_active', limit = IDLE_MINUTES * 60000, last = 0;
+    var KEY = ACTIVE_KEY, limit = IDLE_MINUTES * 60000, last = 0;
     function read() { try { return Number(localStorage.getItem(KEY)) || Date.now(); } catch (e) { return Date.now(); } }
     function touch() {
       var now = Date.now();
@@ -320,7 +324,7 @@
     ['click', 'keydown', 'scroll', 'touchstart'].forEach(function (t) { window.addEventListener(t, touch, { passive: true }); });
     setInterval(function () { if (Date.now() - read() > limit) forceLogout('idle'); }, 30000);
   }
-  function markActive() { try { localStorage.setItem('po_last_active', String(Date.now())); } catch (e) { /* 무시 */ } }
+  function markActive() { try { localStorage.setItem(ACTIVE_KEY, String(Date.now())); } catch (e) { /* 무시 */ } }
 
   /** 비밀번호 재설정·초대 메일 링크가 로그인 화면으로 왔을 때 설정 화면으로 넘김 */
   function forwardTokenLink() {
@@ -359,7 +363,7 @@
       Promise.resolve().then(fn).catch(function (e) {
         console.error(e);
         document.body.classList.remove('guarding');
-        toast('화면을 불러오지 못했습니다. 새로고침해 주세요.');
+        toast((e && e.message && e.message.indexOf('회원정보') === 0) ? e.message + ' 관리자에게 문의해 주세요.' : '화면을 불러오지 못했습니다. 새로고침해 주세요.');
       });
     });
   }
